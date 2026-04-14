@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS2 Trade Assistant v4 Stable</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>CS2 Trade Assistant v4 Stable</h1>
+    <p>Профессиональный помощник для торговли скинами CS2</p>
+  </header>
+
+  <nav class="main-nav">
+    <button class="menu-btn active" data-menu="dashboardMenu">Дашборд</button>
+    <button class="menu-btn" data-menu="inventoryMenu">Инвентарь</button>
+    <button class="menu-btn" data-menu="tradeMenu">Трейд</button>
+    <button class="menu-btn" data-menu="chartsMenu">Графики</button>
+    <button class="menu-btn" data-menu="historyMenu">История</button>
+    <button class="menu-btn" data-menu="toolsMenu">Инструменты</button>
+  </nav>
+
+  <main>
+    <section id="dashboardMenu" class="menu-section active">
+      <h2>Финансовый дашборд</h2>
+      <div class="stats-grid">
+        <div class="stat-card"><h3>Инвестировано</h3><p id="totalInvested">0 ₽</p></div>
+        <div class="stat-card"><h3>Текущая стоимость</h3><p id="totalValue">0 ₽</p></div>
+        <div class="stat-card"><h3>Профит</h3><p id="totalProfit">0 ₽</p></div>
+        <div class="stat-card"><h3>ROI</h3><p id="roiValue">0%</p></div>
+      </div>
+    </section>
+
+    <section id="inventoryMenu" class="menu-section">
+      <h2>Управление инвентарем</h2>
+      <div class="panel-grid">
+        <form id="skinForm" class="panel">
+          <h3>Добавить / Редактировать скин</h3>
+          <input type="hidden" id="skinId" />
+          <label>Название <input id="skinName" required /></label>
+          <label>URL изображения <input id="skinImage" required /></label>
+          <label>Цена покупки (₽) <input id="skinBuy" type="number" min="0" step="0.01" required /></label>
+          <label>Текущая цена (₽) <input id="skinCurrent" type="number" min="0" step="0.01" required /></label>
+          <label>Ликвидность (%) <input id="skinLiquidity" type="number" min="0" max="100" step="1" required /></label>
+          <label>Float <input id="skinFloat" type="number" min="0" max="1" step="0.0001" required /></label>
+          <label>Wear <input id="skinWear" required placeholder="Factory New / Minimal Wear ..." /></label>
+          <label>Инвентарь
+            <select id="inventoryType">
+              <option value="MAIN">MAIN</option>
+              <option value="TRADE">TRADE</option>
+              <option value="INVESTMENT">INVESTMENT</option>
+            </select>
+          </label>
+          <button type="submit">Сохранить скин</button>
+        </form>
+
+        <div class="panel">
+          <h3>Поиск и фильтры</h3>
+          <label>Поиск по названию <input id="searchInput" placeholder="Например: AK-47" /></label>
+          <label>Фильтр по профиту
+            <select id="profitFilter">
+              <option value="ALL">Все</option>
+              <option value="PROFIT">Только прибыльные</option>
+              <option value="LOSS">Только убыточные</option>
+            </select>
+          </label>
+          <label>Фильтр по ликвидности
+            <select id="liquidityFilter">
+              <option value="ALL">Все</option>
+              <option value="HIGH">80-100</option>
+              <option value="MID">60-79</option>
+              <option value="LOW">0-59</option>
+            </select>
+          </label>
+          <label>Сортировка
+            <select id="sortFilter">
+              <option value="NAME_ASC">Название А-Я</option>
+              <option value="PROFIT_DESC">Профит ↓</option>
+              <option value="PROFIT_ASC">Профит ↑</option>
+              <option value="LIQUIDITY_DESC">Ликвидность ↓</option>
+            </select>
+          </label>
+
+          <h3>Импорт / Экспорт</h3>
+          <button id="exportBtn" type="button">Экспорт JSON</button>
+          <input id="importInput" type="file" accept="application/json" />
+        </div>
+      </div>
+
+      <div class="inventory-tabs">
+        <button class="inventory-tab active" data-inventory="MAIN">MAIN</button>
+        <button class="inventory-tab" data-inventory="TRADE">TRADE</button>
+        <button class="inventory-tab" data-inventory="INVESTMENT">INVESTMENT</button>
+      </div>
+      <div id="inventoryList" class="inventory-list"></div>
+    </section>
+
+    <section id="tradeMenu" class="menu-section">
+      <h2>Trade Builder</h2>
+      <div class="trade-grid">
+        <div class="panel">
+          <h3>GIVE</h3>
+          <div id="giveList" class="select-list"></div>
+          <p>Итог GIVE: <strong id="giveTotal">0 ₽</strong></p>
+        </div>
+        <div class="panel">
+          <h3>RECEIVE</h3>
+          <div id="receiveList" class="select-list"></div>
+          <p>Итог RECEIVE: <strong id="receiveTotal">0 ₽</strong></p>
+        </div>
+      </div>
+      <div class="trade-result panel">
+        <p>Профит: <strong id="tradeProfit">0 ₽</strong></p>
+        <p>Профит %: <strong id="tradePercent">0%</strong></p>
+        <button id="completeTradeBtn">Завершить сделку</button>
+      </div>
+    </section>
+
+    <section id="chartsMenu" class="menu-section">
+      <h2>Графики доходности</h2>
+      <div class="chart-controls">
+        <label>Период
+          <select id="chartRange">
+            <option value="daily">День</option>
+            <option value="weekly">Неделя</option>
+            <option value="monthly">Месяц</option>
+          </select>
+        </label>
+      </div>
+      <div class="charts-grid">
+        <div class="panel"><canvas id="profitChart"></canvas></div>
+        <div class="panel"><canvas id="roiChart"></canvas></div>
+      </div>
+    </section>
+
+    <section id="historyMenu" class="menu-section">
+      <h2>История сделок</h2>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <section id="toolsMenu" class="menu-section">
+      <h2>Downgrade Simulator</h2>
+      <div class="panel-grid">
+        <div class="panel">
+          <h3>Дорогой скин</h3>
+          <select id="downgradeExpensive"></select>
+        </div>
+        <div class="panel">
+          <h3>Дешевые скины</h3>
+          <div id="downgradeCheaper" class="select-list"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <p>Итог даунгрейда: <strong id="downgradeResult">0 ₽</strong></p>
+        <p>Профит: <strong id="downgradeProfit">0 ₽</strong></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="database.js"></script>
+  <script src="trade.js"></script>
+  <script src="charts.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

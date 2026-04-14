@@ -1,0 +1,108 @@
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #22c55e;
+  --danger: #ef4444;
+  --warn: #f59e0b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.app-header { text-align: center; padding: 18px; border-bottom: 1px solid #334155; }
+.app-header p { color: var(--muted); margin: 6px 0 0; }
+.main-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px;
+  justify-content: center;
+}
+button, input, select {
+  background: #0b1220;
+  border: 1px solid #334155;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+button { cursor: pointer; }
+button:hover { border-color: #64748b; }
+.menu-btn.active, .inventory-tab.active { background: #1d4ed8; }
+main { padding: 16px; max-width: 1300px; margin: 0 auto; }
+.menu-section { display: none; }
+.menu-section.active { display: block; }
+.panel-grid, .trade-grid, .charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 12px;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 12px;
+}
+.panel h3 { margin-top: 0; }
+label { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.stat-card {
+  background: var(--panel);
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+}
+.inventory-tabs { display: flex; gap: 8px; margin: 14px 0; }
+.inventory-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+.skin-card {
+  background: var(--panel);
+  border: 1px solid #334155;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.skin-card img { width: 100%; height: 140px; object-fit: cover; background: #020617; }
+.skin-content { padding: 10px; }
+.skin-actions { display: flex; gap: 8px; margin-top: 8px; }
+.liquidity { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: bold; }
+.liq-high { background: rgba(34,197,94,.25); color: #4ade80; }
+.liq-mid { background: rgba(245,158,11,.25); color: #fbbf24; }
+.liq-low { background: rgba(239,68,68,.25); color: #f87171; }
+.profit-positive { color: #4ade80; }
+.profit-negative { color: #f87171; }
+.select-list {
+  max-height: 280px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.select-item {
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.trade-result strong { font-size: 18px; }
+.history-item {
+  background: var(--panel);
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+}
+.history-details { display: none; color: var(--muted); margin-top: 6px; }
+.history-item.open .history-details { display: block; }
